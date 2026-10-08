@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready for implementation |
+| **Status** | WP-0, 2, 3, 4, 6 done; WP-5 partly done; WP-7 pending owner (see §0) |
 | **Date** | 2026-10-07 |
 | **Branch** | `crawling` |
 | **Timebox** | 1 session (investigation complete; implementation not started) |
@@ -11,6 +11,24 @@
 This document gives the findings, the decision, and the ordered work packages (WPs). An
 implementing agent should read §1–§5 for context, then do §6 in order. Each WP has its own
 acceptance criteria. Items that need the owner's input are in §8. Don't guess those.
+
+---
+
+## 0. Implementation Status (updated 2026-10-07)
+
+| WP | State | Notes |
+|---|---|---|
+| WP-0 | Done | `scripts/check-crawlable.mjs`. Mutation-tested: catches a missing h1, an empty shell, duplicate title/description, a wrong canonical, sitemap/route drift, an unflattened route, a 404 without noindex, and missing JSON-LD |
+| WP-1 | Skipped | WP-3 shipped instead |
+| WP-2 | Done | React 19.3, React Router 8.4, Vite 8.3, TypeScript 6.0 (typescript-eslint caps TS at <6.1). Pixel-identical to production |
+| WP-3 | Done | `src/root.tsx`, `src/routes.ts`, `react-router.config.ts` (`appDirectory: 'src'`), `scripts/flatten-html.mjs`. §4.3 verified on the live host: `/x` serves `x.html` with 200, a directory 301s. **Finding:** the prerenderer renders at `/about/` (trailing slash), so `Navbar` uses `NavLink` (not `end` except for `/`), because an exact `pathname ===` check renders the wrong active state |
+| WP-4 | Done | React 19 native head tags; `react-helmet-async` removed |
+| WP-5 | Partial | Done: Person JSON-LD (on-site facts only), `og:site_name`, `twitter:card=summary`. **Blocked on owner (§8 Q1–3):** name variants, homepage title/H1 wording, `og:image` (then switch to `summary_large_image`; the checker already validates `og:image` when present) |
+| WP-6 | Done | Single workflow: build + check on every PR/push, deploy + `scripts/smoke-test-deploy.sh` on main. `configure-pages`/`upload-pages-artifact`/`deploy-pages` are left on their working v3/v4 pins; newer majors exist (v6/v5/v5), so bump them in a separate PR |
+| WP-7 | Pending owner | Do it after this branch is deployed and the smoke test passes |
+
+Remaining non-SEO follow-ups: two build-time-only advisories (`braces`, `postcss-selector-parser`)
+that need Tailwind 3 → 4. Production dependencies have 0 advisories.
 
 ---
 
@@ -382,10 +400,7 @@ indexed, 0 "Not found (404)". `site:thomaswesleyb.github.io` returns all 5 pages
 
 ## 9. Adjacent Issues (flagged, not in scope; separate PRs)
 
-- **`node_modules/` is partially committed** (57 tracked files, from commit `e74c054`) even
-  though `.gitignore` lists it. Fix with `git rm -r --cached node_modules`. This also makes
-  the local `node_modules` inconsistent with the lockfile (`npm ls` reports UNMET
-  dependencies), so running `npm ci` in the repo root would change tracked files.
+- ~~`node_modules/` is partially committed~~ Fixed: untracked on this branch.
 - `README.md` is still the Vite template boilerplate.
 - `WorkCard.tsx` derives the WebP path with `imageUrl.replace('.png', '.webp')` and has a
   leftover TODO. The image it refers to is no longer used on `Work.tsx`.
