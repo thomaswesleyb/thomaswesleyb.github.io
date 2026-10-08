@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import { useState, useEffect } from 'react';
 
 const NAV_LINKS = [
@@ -9,9 +9,12 @@ const NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ] as const;
 
+function linkColor({ isActive }: { isActive: boolean }) {
+  return isActive ? 'text-text-primary' : 'text-text-muted hover:text-text-primary';
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -35,16 +38,13 @@ export default function Navbar() {
         <ul className="hidden md:flex gap-8">
           {NAV_LINKS.map(({ to, label }) => (
             <li key={to}>
-              <Link
+              <NavLink
                 to={to}
-                className={`text-sm transition-colors duration-150 ${
-                  pathname === to
-                    ? 'text-text-primary'
-                    : 'text-text-muted hover:text-text-primary'
-                }`}
+                end={to === '/'}
+                className={(state) => `text-sm transition-colors duration-150 ${linkColor(state)}`}
               >
                 {label}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -66,17 +66,16 @@ export default function Navbar() {
         <ul id="mobile-menu" className="md:hidden border-t border-border">
           {NAV_LINKS.map(({ to, label }) => (
             <li key={to}>
-              <Link
+              <NavLink
                 to={to}
+                end={to === '/'}
                 onClick={() => setIsOpen(false)}
-                className={`block px-6 py-3 text-sm transition-colors duration-150 ${
-                  pathname === to
-                    ? 'text-text-primary'
-                    : 'text-text-muted hover:text-text-primary'
-                }`}
+                className={(state) =>
+                  `block px-6 py-3 text-sm transition-colors duration-150 ${linkColor(state)}`
+                }
               >
                 {label}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>

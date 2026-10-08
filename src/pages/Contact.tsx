@@ -37,7 +37,7 @@ export default function Contact() {
     <>
       <MetaTags
         title="Contact"
-        description="Get in touch with T. Wesley Bailey."
+        description="Contact T. Wesley Bailey for research collaboration, consulting inquiries, or general correspondence."
         path="/contact"
       />
       <section className="max-w-4xl mx-auto px-6 py-20">

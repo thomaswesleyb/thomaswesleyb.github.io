@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-border mt-auto">
       <div className="max-w-4xl mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p className="font-mono text-xs text-text-muted">
+        <p className="font-mono text-xs text-text-muted" suppressHydrationWarning>
           © {new Date().getFullYear()} T. Wesley Bailey
         </p>
         <div className="flex gap-6">
