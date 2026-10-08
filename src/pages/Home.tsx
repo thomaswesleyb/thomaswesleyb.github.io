@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { MetaTags } from '../components/MetaTags';
 
 export default function Home() {
