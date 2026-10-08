@@ -1,3 +1,5 @@
+import { GITHUB_URL, LINKEDIN_URL } from '../site';
+
 export default function Footer() {
   return (
     <footer className="border-t border-border mt-auto">
@@ -7,7 +9,7 @@ export default function Footer() {
         </p>
         <div className="flex gap-6">
           <a
-            href="https://www.linkedin.com/in/bailey-wesley/"
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-text-muted hover:text-text-primary transition-colors duration-150 text-sm"
@@ -15,7 +17,7 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
-            href="https://github.com/thomaswesleyb"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-text-muted hover:text-text-primary transition-colors duration-150 text-sm"

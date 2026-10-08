@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { MetaTags } from '../components/MetaTags';
+import { PersonSchema } from '../components/PersonSchema';
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
         description="T. Wesley Bailey — technical geopolitical intelligence analyst specializing in Russian and Eurasian security, OSINT, and AI applications in national security."
         path="/"
       />
+      <PersonSchema />
       <section className="min-h-screen flex flex-col justify-center max-w-4xl mx-auto px-6 py-12">
         <p className="font-mono text-sm text-text-muted mb-4">T. Wesley Bailey</p>
         <h1 className="text-4xl sm:text-5xl font-bold text-text-primary leading-tight mb-6">
