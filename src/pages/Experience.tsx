@@ -3,7 +3,25 @@ import { Timeline, type TimelineEntry } from '../components/Timeline';
 
 const entries: TimelineEntry[] = [
   {
-    period: '2025 – present',
+    period: '2027 - Present',
+    role: 'National Security and Intelligence Analysis Intern',
+    institution: 'National Security Think Tank',
+    institutionUrl: '',
+    bullets: [
+      'Gathers OSINT and conducts analysis for ongoing conflicts',
+    ],
+  },
+  {
+    period: '2026',
+    role: 'Policy Data and AI Intern',
+    institution: 'National Journal',
+    institutionUrl: 'https://www.nationaljournal.com/',
+    bullets: [
+      'Creates AI-driven automations to support Presentation Center products',
+    ],
+  },
+  {
+    period: '2025 – 2026',
     role: 'Russian Language Intern',
     institution: 'Center for Strategic and International Studies',
     institutionUrl: 'https://www.csis.org/programs/warfare-irregular-threats-and-terrorism-program',
