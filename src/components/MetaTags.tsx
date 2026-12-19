@@ -4,10 +4,12 @@ interface MetaTagsProps {
   title: string;
   description: string;
   path: string;
+  /** Replaces the default "<title> | <site title>" format. */
+  fullTitle?: string;
 }
 
-export function MetaTags({ title, description, path }: MetaTagsProps) {
-  const fullTitle = `${title} | ${SITE_TITLE}`;
+export function MetaTags({ title, description, path, fullTitle: titleOverride }: MetaTagsProps) {
+  const fullTitle = titleOverride ?? `${title} | ${SITE_TITLE}`;
   const url = `${BASE_URL}${path}`;
 
   return (

@@ -4,6 +4,7 @@ const PERSON = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: SITE_TITLE,
+  alternateName: ['Wesley Bailey', 'Thomas Wesley Bailey', 'Thomas W. Bailey'],
   url: `${BASE_URL}/`,
   jobTitle: 'Technical geopolitical intelligence analyst',
   description:

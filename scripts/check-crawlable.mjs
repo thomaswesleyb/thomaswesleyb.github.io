@@ -7,7 +7,15 @@ import { join, relative } from 'node:path';
 
 const MIN_BODY_TEXT_CHARS = 200;
 const DESCRIPTION_LENGTH = { min: 50, max: 160 };
-const REQUIRED_OG = ['og:title', 'og:description', 'og:url', 'og:type', 'og:site_name'];
+const REQUIRED_OG = [
+  'og:title',
+  'og:description',
+  'og:url',
+  'og:type',
+  'og:site_name',
+  'og:image',
+  'og:image:alt',
+];
 
 function decodeEntities(text) {
   return text

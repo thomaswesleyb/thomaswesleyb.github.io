@@ -2,8 +2,10 @@ import type { ReactNode } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import { SITE_TITLE } from './site';
+import { BASE_URL, SITE_TITLE } from './site';
 import './styles/index.css';
+
+const OG_IMAGE_ALT = `${SITE_TITLE}, technical geopolitical intelligence analyst`;
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -15,7 +17,11 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="author" content={SITE_TITLE} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_TITLE} />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image" content={`${BASE_URL}/og-image.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+        <meta name="twitter:card" content="summary_large_image" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

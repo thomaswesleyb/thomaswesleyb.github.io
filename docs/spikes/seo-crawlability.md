@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | WP-0, 2, 3, 4, 6 done; WP-5 partly done; WP-7 pending owner (see §0) |
+| **Status** | WP-0, 2, 3, 4, 5, 6 done; WP-7 pending deploy (see §0) |
 | **Date** | 2026-10-07 |
 | **Branch** | `crawling` |
 | **Timebox** | 1 session (investigation complete; implementation not started) |
@@ -14,7 +14,7 @@ acceptance criteria. Items that need the owner's input are in §8. Don't guess t
 
 ---
 
-## 0. Implementation Status (updated 2026-10-07)
+## 0. Implementation Status (updated 2026-11-12)
 
 | WP | State | Notes |
 |---|---|---|
@@ -23,9 +23,9 @@ acceptance criteria. Items that need the owner's input are in §8. Don't guess t
 | WP-2 | Done | React 19.3, React Router 8.4, Vite 8.3, TypeScript 6.0 (typescript-eslint caps TS at <6.1). Pixel-identical to production |
 | WP-3 | Done | `src/root.tsx`, `src/routes.ts`, `react-router.config.ts` (`appDirectory: 'src'`), `scripts/flatten-html.mjs`. §4.3 verified on the live host: `/x` serves `x.html` with 200, a directory 301s. **Finding:** the prerenderer renders at `/about/` (trailing slash), so `Navbar` uses `NavLink` (not `end` except for `/`), because an exact `pathname ===` check renders the wrong active state |
 | WP-4 | Done | React 19 native head tags; `react-helmet-async` removed |
-| WP-5 | Partial | Done: Person JSON-LD (on-site facts only), `og:site_name`, `twitter:card=summary`. **Blocked on owner (§8 Q1–3):** name variants, homepage title/H1 wording, `og:image` (then switch to `summary_large_image`; the checker already validates `og:image` when present) |
+| WP-5 | Done | Person JSON-LD with `alternateName` (Wesley Bailey, Thomas Wesley Bailey, Thomas W. Bailey); homepage title `T. Wesley Bailey \| Technical Geopolitical Intelligence Analyst` and the name as `<h1>` (visual output unchanged); `og:image` is a generated text card (`public/og-image.png`, source `scripts/og-image.html`) with `twitter:card=summary_large_image`. The checker now requires `og:image` and `og:image:alt`. Owner chose to stay on `github.io` (§8 Q5) |
 | WP-6 | Done | Single workflow: build + check on every PR/push, deploy + `scripts/smoke-test-deploy.sh` on main. `configure-pages`/`upload-pages-artifact`/`deploy-pages` are left on their working v3/v4 pins; newer majors exist (v6/v5/v5), so bump them in a separate PR |
-| WP-7 | Pending owner | Do it after this branch is deployed and the smoke test passes |
+| WP-7 | Pending deploy | Do it after this branch is deployed and the smoke test passes. No custom domain, so Search Console uses `https://thomaswesleyb.github.io/` |
 
 Remaining non-SEO follow-ups: two build-time-only advisories (`braces`, `postcss-selector-parser`)
 that need Tailwind 3 → 4. Production dependencies have 0 advisories.
